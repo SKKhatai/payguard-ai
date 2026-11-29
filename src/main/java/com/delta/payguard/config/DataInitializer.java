@@ -17,9 +17,9 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        createAccountIfNotExists("CUSTOMER_RECEIVABLE", "Customer Receivables (Stripe/Card)", AccountType.ASSET, "USD");
-        createAccountIfNotExists("DELTA_TICKET_REVENUE", "Flight Ticket Revenue", AccountType.REVENUE, "USD");
-        createAccountIfNotExists("STRIPE_FEES", "Stripe Processing Fees", AccountType.EXPENSE, "USD");
+        createAccountIfNotExists("CUSTOMER_RECEIVABLE", "Customer Receivables (Gateway/Cards)", AccountType.ASSET, "USD");
+        createAccountIfNotExists("MERCHANT_REVENUE", "Merchant Sales Revenue", AccountType.REVENUE, "USD");
+        createAccountIfNotExists("STRIPE_FEES", "Payment Processing Fees", AccountType.EXPENSE, "USD");
         createAccountIfNotExists("REFUND_PAYABLE", "Customer Refunds Payable", AccountType.LIABILITY, "USD");
     }
 

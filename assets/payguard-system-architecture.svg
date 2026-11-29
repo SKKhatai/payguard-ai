@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 840" width="100%" height="100%" style="background:#0b1120; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <linearGradient id="springGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+
+    <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+
+    <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+
+    <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+
+    <!-- Filters for Glow & Shadow -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Marker Arrow -->
+    <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#fb923c"/>
+    </marker>
+  </defs>
+
+  <!-- BACKGROUND GRID PATTERN -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.8" opacity="0.6"/>
+  </pattern>
+  <rect width="1280" height="840" fill="url(#grid)" />
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <rect x="40" y="24" width="1200" height="68" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.2" filter="url(#dropShadow)" />
+  <text x="70" y="58" font-size="22" font-weight="800" fill="url(#headerGrad)" letter-spacing="0.5">PayGuard AI — End-to-End System Architecture &amp; Data Flow</text>
+  <text x="70" y="78" font-size="12" font-weight="500" fill="#94a3b8">Java 21 | Spring Boot 3.4 | Double-Entry Ledger | PostgreSQL (pgvector) | Redis | Stripe Test SDK</text>
+
+  <!-- TECH BADGES (TOP RIGHT) -->
+  <g transform="translate(930, 42)">
+    <rect x="0" y="0" width="76" height="26" rx="6" fill="#14532d" stroke="#22c55e" stroke-width="0.8"/>
+    <text x="38" y="17" font-size="11" font-weight="700" fill="#4ade80" text-anchor="middle">SPRING 3</text>
+
+    <rect x="84" y="0" width="76" height="26" rx="6" fill="#1e3a8a" stroke="#3b82f6" stroke-width="0.8"/>
+    <text x="122" y="17" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle">JAVA 21</text>
+
+    <rect x="168" y="0" width="94" height="26" rx="6" fill="#312e81" stroke="#6366f1" stroke-width="0.8"/>
+    <text x="215" y="17" font-size="11" font-weight="700" fill="#a5b4fc" text-anchor="middle">POSTGRESQL</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- ZONE 1: CLIENT LAYER (LEFT)                                               -->
+  <!-- ========================================================================= -->
+  <rect x="40" y="112" width="230" height="696" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" filter="url(#dropShadow)"/>
+  <rect x="40" y="112" width="230" height="38" rx="16" fill="#1e293b" />
+  <text x="155" y="136" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="middle">1. CLIENT &amp; INGRESS</text>
+
+  <!-- Client 1: Airline Web / Mobile App -->
+  <g transform="translate(60, 170)">
+    <rect width="190" height="96" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <circle cx="28" cy="28" r="14" fill="#0284c7"/>
+    <!-- Phone / Device Icon -->
+    <path d="M 24 20 L 32 20 A 2 2 0 0 1 34 22 L 34 34 A 2 2 0 0 1 32 36 L 24 36 A 2 2 0 0 1 22 34 L 22 22 A 2 2 0 0 1 24 20 Z M 26 33 L 30 33" stroke="#ffffff" stroke-width="1.4" fill="none"/>
+    <text x="50" y="27" font-size="13" font-weight="700" fill="#f8fafc">Delta Mobile App</text>
+    <text x="50" y="42" font-size="10.5" fill="#94a3b8">Passenger Checkout</text>
+    <line x1="12" y1="58" x2="178" y2="58" stroke="#334155" stroke-width="1"/>
+    <text x="16" y="74" font-size="10" font-weight="600" fill="#38bdf8">Headers: Idempotency-Key</text>
+    <text x="16" y="87" font-size="9.5" fill="#64748b">Key: delta-tx-9942</text>
+  </g>
+
+  <!-- Client 2: Network Retry Scenario -->
+  <g transform="translate(60, 286)">
+    <rect width="190" height="88" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="28" cy="28" r="14" fill="#b45309"/>
+    <!-- Sync / Retry Icon -->
+    <path d="M 24 28 A 5 5 0 1 1 30 31 M 30 26 L 30 31 L 25 31" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+    <text x="50" y="26" font-size="12" font-weight="700" fill="#fbbf24">Network Retry Tap</text>
+    <text x="50" y="40" font-size="10" fill="#94a3b8">Delayed Connection</text>
+    <text x="16" y="62" font-size="9.5" fill="#e2e8f0">Fires duplicate request</text>
+    <text x="16" y="75" font-size="9" fill="#f59e0b">Same Key: delta-tx-9942</text>
+  </g>
+
+  <!-- Client 3: Dispute Submission -->
+  <g transform="translate(60, 580)">
+    <rect width="190" height="96" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <circle cx="28" cy="28" r="14" fill="#7c3aed"/>
+    <!-- Message / Complaint Icon -->
+    <path d="M 22 23 L 34 23 A 2 2 0 0 1 36 25 L 36 32 A 2 2 0 0 1 34 34 L 27 34 L 22 37 L 22 25 A 2 2 0 0 1 22 23 Z" stroke="#ffffff" stroke-width="1.4" fill="none"/>
+    <text x="50" y="26" font-size="12.5" font-weight="700" fill="#f8fafc">Refund Dispute</text>
+    <text x="50" y="40" font-size="10" fill="#c084fc">Passenger Complaint</text>
+    <line x1="12" y1="56" x2="178" y2="56" stroke="#334155" stroke-width="1"/>
+    <text x="16" y="72" font-size="9.5" fill="#e2e8f0">&quot;Flight delayed 4 hours,</text>
+    <text x="16" y="85" font-size="9.5" fill="#a855f7">requesting cash refund&quot;</text>
+  </g>
+
+
+  <!-- ========================================================================= -->
+  <!-- ZONE 2: PAYGUARD MICROSERVICE CORE (CENTER)                               -->
+  <!-- ========================================================================= -->
+  <rect x="310" y="112" width="530" height="696" rx="16" fill="#0f172a" stroke="#22c55e" stroke-width="1.5" filter="url(#dropShadow)"/>
+  <rect x="310" y="112" width="530" height="38" rx="16" fill="#14532d" />
+  <text x="575" y="136" font-size="13" font-weight="700" fill="#4ade80" text-anchor="middle">2. PAYGUARD CORE MICROSERVICE (SPRING BOOT 3 + JAVA 21)</text>
+
+  <!-- REST CONTROLLER LAYER -->
+  <g transform="translate(330, 168)">
+    <rect width="490" height="64" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+    <text x="20" y="28" font-size="13" font-weight="700" fill="#f8fafc">REST Controllers</text>
+    <text x="20" y="46" font-size="11" fill="#94a3b8">POST /api/v1/payments  |  GET /api/v1/ledger/accounts/{id}/balance</text>
+    <!-- Badge -->
+    <rect x="360" y="18" width="112" height="26" rx="6" fill="#0284c7" />
+    <text x="416" y="35" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">HTTP Ingress</text>
+  </g>
+
+  <!-- SUB-COMPONENT 1: IDEMPOTENCY ENGINE -->
+  <g transform="translate(330, 252)">
+    <rect width="490" height="154" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="0" y="0" width="490" height="30" rx="12" fill="#075985" />
+    <text x="16" y="20" font-size="12" font-weight="700" fill="#e0f2fe">IDEMPOTENCY ENGINE (IdempotencyService)</text>
+
+    <!-- Step A: SHA256 -->
+    <rect x="18" y="42" width="138" height="52" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="28" y="60" font-size="10.5" font-weight="700" fill="#38bdf8">1. SHA-256 Hash</text>
+    <text x="28" y="74" font-size="9" fill="#94a3b8">Payload tamper proof</text>
+    <text x="28" y="86" font-size="8.5" fill="#64748b">Prevents key misuse</text>
+
+    <!-- Step B: Atomic Lock -->
+    <rect x="174" y="42" width="142" height="52" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="184" y="60" font-size="10.5" font-weight="700" fill="#fbbf24">2. Atomic Lock</text>
+    <text x="184" y="74" font-size="9" fill="#94a3b8">SETNX / Unique DB Key</text>
+    <text x="184" y="86" font-size="8.5" fill="#eab308">State: IN_PROGRESS</text>
+
+    <!-- Step C: Cache Replay -->
+    <rect x="332" y="42" width="140" height="52" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="342" y="60" font-size="10.5" font-weight="700" fill="#4ade80">3. Instant Replay</text>
+    <text x="342" y="74" font-size="9" fill="#94a3b8">If COMPLETED:</text>
+    <text x="342" y="86" font-size="8.5" fill="#4ade80">Return 200 Cached</text>
+
+    <!-- Decision Banner -->
+    <rect x="18" y="104" width="454" height="38" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="28" y="122" font-size="10" font-weight="600" fill="#e2e8f0">Branch logic:</text>
+    <text x="96" y="122" font-size="9.5" fill="#f87171">Key in-progress? -&gt; 409 Conflict</text>
+    <text x="270" y="122" font-size="9.5" fill="#4ade80">New key? -&gt; Proceed to Stripe &amp; Ledger</text>
+    <text x="28" y="135" font-size="9" fill="#94a3b8">Tampered amount with same key? -&gt; 422 Unprocessable Entity</text>
+  </g>
+
+  <!-- SUB-COMPONENT 2: DOUBLE-ENTRY LEDGER ENGINE -->
+  <g transform="translate(330, 424)">
+    <rect width="490" height="136" rx="12" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="0" y="0" width="490" height="30" rx="12" fill="#166534" />
+    <text x="16" y="20" font-size="12" font-weight="700" fill="#dcfce7">DOUBLE-ENTRY LEDGER (DoubleEntryLedgerService)</text>
+
+    <rect x="18" y="40" width="454" height="42" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1"/>
+    <text x="28" y="58" font-size="11" font-weight="700" fill="#4ade80">Mathematical Invariant: Sum(Debits) == Sum(Credits)</text>
+    <text x="28" y="73" font-size="9.5" fill="#94a3b8">Atomic @Transactional | Pessimistic Lock on Accounts (PESSIMISTIC_WRITE)</text>
+
+    <!-- Two ledger sides -->
+    <rect x="18" y="90" width="220" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="26" y="105" font-size="9.5" font-weight="700" fill="#38bdf8">DEBIT: Customer Receivable (+$450)</text>
+    <text x="26" y="117" font-size="8.5" fill="#64748b">Asset Account (Increases)</text>
+
+    <rect x="252" y="90" width="220" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="260" y="105" font-size="9.5" font-weight="700" fill="#a7f3d0">CREDIT: Ticket Revenue (-$450)</text>
+    <text x="260" y="117" font-size="8.5" fill="#64748b">Revenue Account (Balances to zero)</text>
+  </g>
+
+  <!-- SUB-COMPONENT 3: RAG AI DISPUTE RESOLVER -->
+  <g transform="translate(330, 578)">
+    <rect width="490" height="130" rx="12" fill="#1e293b" stroke="#c084fc" stroke-width="1.2"/>
+    <rect x="0" y="0" width="490" height="30" rx="12" fill="#581c87" />
+    <text x="16" y="20" font-size="12" font-weight="700" fill="#f3e8ff">AI DISPUTE &amp; REFUND RESOLVER (Spring AI + pgvector)</text>
+
+    <g transform="translate(18, 42)">
+      <!-- Box 1: Vector Search -->
+      <rect x="0" y="0" width="140" height="74" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="10" y="20" font-size="10.5" font-weight="700" fill="#c084fc">1. Vector Retrieval</text>
+      <text x="10" y="34" font-size="9" fill="#94a3b8">Cosine similarity</text>
+      <text x="10" y="47" font-size="9" fill="#94a3b8">pgvector searches</text>
+      <text x="10" y="60" font-size="9" fill="#a855f7">Airline Fare Policy</text>
+
+      <!-- Box 2: LLM Evaluation -->
+      <rect x="152" y="0" width="146" height="74" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="10" y="20" font-size="10.5" font-weight="700" fill="#f472b6" transform="translate(152,0)">2. LLM Reasoning</text>
+      <text x="10" y="34" font-size="9" fill="#94a3b8" transform="translate(152,0)">Bedrock / Gemini</text>
+      <text x="10" y="47" font-size="9" fill="#94a3b8" transform="translate(152,0)">Injects complaint +</text>
+      <text x="10" y="60" font-size="9" fill="#f472b6" transform="translate(152,0)">retrieved policy clause</text>
+
+      <!-- Box 3: Structured Decision -->
+      <rect x="310" y="0" width="144" height="74" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="10" y="20" font-size="10.5" font-weight="700" fill="#4ade80" transform="translate(310,0)">3. JSON Decision</text>
+      <text x="10" y="34" font-size="8.5" fill="#a7f3d0" transform="translate(310,0)">{ &quot;verdict&quot;: &quot;APPROVED&quot;,</text>
+      <text x="10" y="47" font-size="8.5" fill="#a7f3d0" transform="translate(310,0)">  &quot;refund&quot;: 200.00,</text>
+      <text x="10" y="60" font-size="8.5" fill="#a7f3d0" transform="translate(310,0)">  &quot;rule&quot;: &quot;24HR_RULE&quot; }</text>
+    </g>
+  </g>
+
+  <!-- Global Exception Handler Banner -->
+  <g transform="translate(330, 722)">
+    <rect width="490" height="70" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="18" y="24" font-size="11.5" font-weight="700" fill="#f8fafc">Global Exception Handler (@RestControllerAdvice)</text>
+    <text x="18" y="42" font-size="10" fill="#94a3b8">Transforms internal checks into standard RFC 7807 JSON errors:</text>
+    <text x="18" y="58" font-size="9.5" fill="#e2e8f0">409 Conflict (Lock in-use)  |  422 Unprocessable (Payload Tampered)  |  400 Invariant Error</text>
+  </g>
+
+
+  <!-- ========================================================================= -->
+  <!-- ZONE 3: EXTERNAL PAYMENT NETWORK & DATA STORAGE (RIGHT)                   -->
+  <!-- ========================================================================= -->
+
+  <!-- Top Right: Stripe Gateway -->
+  <g transform="translate(880, 112)">
+    <rect width="360" height="150" rx="16" fill="#0f172a" stroke="#6366f1" stroke-width="1.5" filter="url(#dropShadow)"/>
+    <rect width="360" height="34" rx="16" fill="#312e81" />
+    <text x="180" y="22" font-size="12" font-weight="700" fill="#c7d2fe" text-anchor="middle">3. EXTERNAL PAYMENT NETWORK</text>
+
+    <g transform="translate(20, 50)">
+      <rect width="320" height="82" rx="10" fill="#1e293b" stroke="#4f46e5" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="14" fill="#6366f1"/>
+      <text x="28" y="34" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">S</text>
+      <text x="52" y="26" font-size="13" font-weight="700" fill="#ffffff">Stripe Test Gateway</text>
+      <text x="52" y="40" font-size="10.5" fill="#a5b4fc">PaymentIntent API &amp; Webhooks</text>
+      <line x1="12" y1="52" x2="308" y2="52" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="68" font-size="9.5" fill="#e2e8f0">payment_intent.succeeded (HMAC-SHA256 signature)</text>
+    </g>
+  </g>
+
+  <!-- Bottom Right: Storage Layer (Redis + PostgreSQL) -->
+  <g transform="translate(880, 282)">
+    <rect width="360" height="526" rx="16" fill="#0f172a" stroke="#0ea5e9" stroke-width="1.5" filter="url(#dropShadow)"/>
+    <rect width="360" height="34" rx="16" fill="#0369a1" />
+    <text x="180" y="22" font-size="12" font-weight="700" fill="#e0f2fe" text-anchor="middle">4. PERSISTENT STORAGE &amp; SETTLEMENT</text>
+
+    <!-- Redis Store -->
+    <g transform="translate(20, 52)">
+      <rect width="320" height="110" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="14" fill="#dc2626"/>
+      <text x="28" y="34" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">R</text>
+      <text x="52" y="26" font-size="13" font-weight="700" fill="#fca5a5">Redis 7 (Distributed Cache)</text>
+      <text x="52" y="40" font-size="10.5" fill="#94a3b8">TTL: 24 Hours | Sub-ms Reads</text>
+      <line x1="12" y1="52" x2="308" y2="52" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="70" font-size="9.5" fill="#f8fafc">&bull; Fast Lock Acquisition (SETNX key in_progress)</text>
+      <text x="16" y="85" font-size="9.5" fill="#f8fafc">&bull; Cached Response Store (Instant 200 Replay)</text>
+      <text x="16" y="100" font-size="9.5" fill="#fca5a5">&bull; Eliminates database read pressure on retries</text>
+    </g>
+
+    <!-- PostgreSQL Store -->
+    <g transform="translate(20, 182)">
+      <rect width="320" height="324" rx="12" fill="#1e293b" stroke="#0ea5e9" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="14" fill="#0284c7"/>
+      <!-- Database cylinder icon -->
+      <path d="M 22 22 C 22 19 34 19 34 22 C 34 25 22 25 22 22 Z M 22 22 L 22 34 C 22 37 34 37 34 34 L 34 22" stroke="#ffffff" stroke-width="1.3" fill="none"/>
+      <text x="52" y="26" font-size="13" font-weight="700" fill="#7dd3fc">PostgreSQL 16 + pgvector</text>
+      <text x="52" y="40" font-size="10.5" fill="#94a3b8">Relational ACID + Vector Store</text>
+      <line x1="12" y1="52" x2="308" y2="52" stroke="#334155" stroke-width="1"/>
+
+      <!-- Table 1: Idempotency -->
+      <rect x="14" y="64" width="292" height="66" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="24" y="82" font-size="11" font-weight="700" fill="#38bdf8">Table: idempotency_records</text>
+      <text x="24" y="97" font-size="9.5" fill="#94a3b8">idempotency_key (PK) | request_hash (SHA256)</text>
+      <text x="24" y="111" font-size="9.5" fill="#94a3b8">status (IN_PROGRESS, COMPLETED) | response_body</text>
+      <text x="24" y="123" font-size="9" fill="#f59e0b">&bull; Unique Index guarantees single execution</text>
+
+      <!-- Table 2: Ledger -->
+      <rect x="14" y="140" width="292" height="84" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1"/>
+      <text x="24" y="158" font-size="11" font-weight="700" fill="#4ade80">Tables: ledger_accounts &amp; journal_entries</text>
+      <text x="24" y="173" font-size="9.5" fill="#94a3b8">account_number (UNIQUE) | balance | version</text>
+      <text x="24" y="188" font-size="9.5" fill="#94a3b8">transaction_id (FK) | entry_type (DEBIT/CREDIT)</text>
+      <text x="24" y="202" font-size="9" fill="#4ade80">&bull; Pessimistic lock prevents race conditions</text>
+      <text x="24" y="215" font-size="9" fill="#6ee7b7">&bull; Zero-sum balance constraint (Debits = Credits)</text>
+
+      <!-- Table 3: Vector Store -->
+      <rect x="14" y="234" width="292" height="74" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+      <text x="24" y="252" font-size="11" font-weight="700" fill="#c084fc">Table: vector_store (pgvector)</text>
+      <text x="24" y="267" font-size="9.5" fill="#94a3b8">policy_id | content | embedding vector(1536/768)</text>
+      <text x="24" y="282" font-size="9.5" fill="#94a3b8">HNSW / IVFFlat Index for cosine similarity</text>
+      <text x="24" y="296" font-size="9" fill="#c084fc">&bull; Delta Airlines fare rule &amp; cancellation policies</text>
+    </g>
+  </g>
+
+
+  <!-- ========================================================================= -->
+  <!-- DIRECTIONAL ARROWS & NUMBERED STEP BADGES                                 -->
+  <!-- ========================================================================= -->
+
+  <!-- Step 1: Client -> Controller -->
+  <path d="M 250 200 L 330 200" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#arrowCyan)"/>
+  <circle cx="290" cy="190" r="11" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="290" y="194" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+
+  <!-- Step 2: Idempotency Check -> DB / Redis -->
+  <path d="M 820 280 L 880 280" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <circle cx="850" cy="270" r="11" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="850" y="274" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+
+  <!-- Step 3: Controller -> Stripe Payment -->
+  <path d="M 820 210 L 880 210" stroke="#6366f1" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+  <circle cx="850" cy="200" r="11" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="850" y="204" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+
+  <!-- Step 4: Ledger Post -> PostgreSQL -->
+  <path d="M 820 480 L 880 480" stroke="#4ade80" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <circle cx="850" cy="470" r="11" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="850" y="474" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+
+  <!-- Step 5: Return 201 Response to Client -->
+  <path d="M 330 220 L 250 220" stroke="#4ade80" stroke-width="2" stroke-dasharray="4,4" fill="none" marker-end="url(#arrowGreen)"/>
+  <circle cx="290" cy="230" r="11" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="290" y="234" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">5</text>
+
+  <!-- Step 6: Dispute RAG -> Vector DB -->
+  <path d="M 820 630 L 880 630" stroke="#c084fc" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+  <circle cx="850" cy="620" r="11" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="850" y="624" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">6</text>
+
+  <!-- Step 7: Dispute Client -> Ingress -->
+  <path d="M 250 630 L 330 630" stroke="#c084fc" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+  <circle cx="290" cy="620" r="11" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="290" y="624" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">7</text>
+
+</svg>

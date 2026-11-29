@@ -23,7 +23,7 @@ class PayguardAiApplicationTests {
     void testIdempotentPaymentExecution() {
         String key = "test-idem-key-001";
         PaymentRequest request = new PaymentRequest(
-                "BOOK-9021",
+                "ORD-9021",
                 "CUST-4412",
                 new BigDecimal("250.00"),
                 "USD",

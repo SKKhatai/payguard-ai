@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 public class PaymentProcessingService {
 
     public static final String ACC_CUSTOMER_RECEIVABLE = "CUSTOMER_RECEIVABLE";
-    public static final String ACC_DELTA_TICKET_REVENUE = "DELTA_TICKET_REVENUE";
+    public static final String ACC_MERCHANT_REVENUE = "MERCHANT_REVENUE";
 
     private final IdempotencyService idempotencyService;
     private final DoubleEntryLedgerService ledgerService;
@@ -36,18 +36,18 @@ public class PaymentProcessingService {
         }
 
         try {
-            // 3. Process mock / Stripe test mode payment
-            String paymentId = "pi_delta_" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
+            // 3. Process payment intent (Stripe / Gateway Test Mode)
+            String paymentId = "pi_" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
 
             // 4. Post double-entry balancing ledger rows
             List<DoubleEntryLedgerService.EntryItem> ledgerEntries = List.of(
                     new DoubleEntryLedgerService.EntryItem(ACC_CUSTOMER_RECEIVABLE, EntryType.DEBIT, request.amount()),
-                    new DoubleEntryLedgerService.EntryItem(ACC_DELTA_TICKET_REVENUE, EntryType.CREDIT, request.amount())
+                    new DoubleEntryLedgerService.EntryItem(ACC_MERCHANT_REVENUE, EntryType.CREDIT, request.amount())
             );
 
             LedgerTransaction tx = ledgerService.postTransaction(
                     request.bookingReference(),
-                    "Flight ticket payment for booking " + request.bookingReference() + " (Stripe: " + paymentId + ")",
+                    "Order payment for reference " + request.bookingReference() + " (Gateway ID: " + paymentId + ")",
                     ledgerEntries
             );
 
