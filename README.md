@@ -5,9 +5,6 @@ An enterprise-grade payment and financial settlement microservice built with **J
 ---
 
 ## 1. System Architecture
-
-![PayGuard System Architecture](assets/architecture-diagram.png)
-
 ---
 
 ## 2. Problem Statement & Engineering Challenges
