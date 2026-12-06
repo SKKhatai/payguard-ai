@@ -12,9 +12,6 @@ An enterprise-grade payment and financial settlement microservice built with **J
 In distributed e-commerce and fintech platforms, network timeouts and retries present two major risks:
 1. **The Double-Charge Problem**: A client submits a checkout request, the network connection drops or times out before receiving the acknowledgment, and the client automatically retries. Without proper concurrency controls, the user is charged twice.
 2. **Ledger Discrepancies**: Financial records must adhere to strict accounting standards where every debit has a matching credit. Lost updates, non-atomic database writes, or unhandled failures leave account balances corrupted.
-
-**PayGuard** resolves both challenges through an atomic idempotency state machine and a double-entry accounting ledger running within ACID transactional boundaries.
-
 ---
 
 ## 3. Core Architectural Capabilities
