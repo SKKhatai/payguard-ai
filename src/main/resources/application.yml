@@ -5,7 +5,6 @@ spring:
   application:
     name: payguard-ai
 
-  # Default datasource: In-memory H2 (Zero-dependency instant start)
   datasource:
     url: jdbc:h2:mem:payguard;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
     driverClassName: org.h2.Driver
@@ -20,12 +19,15 @@ spring:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
 
-# PostgreSQL profile when Docker Desktop is running
+stripe:
+  api-key: ${STRIPE_API_KEY:}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_test_secret}
+
 ---
 spring:
   config:
