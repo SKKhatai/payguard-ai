@@ -1,4 +1,5 @@
 # PayGuard AI — Distributed Idempotent Payment & Financial Ledger Engine
+# PayGuard  Distributed Idempotent Payment & Financial Ledger Engine
 
 An enterprise-grade payment and financial settlement microservice built with **Java 21**, **Spring Boot 3.4**, **Stripe Java SDK**, and **PostgreSQL**. Engineered to eliminate duplicate payment processing across distributed networks, verify asynchronous payment webhooks, and maintain an immutable, mathematically balanced double-entry accounting ledger.
 
@@ -19,6 +20,9 @@ In distributed e-commerce and fintech platforms, network timeouts and retries pr
 
 **PayGuard AI** solves these challenges using an atomic idempotency state machine, HMAC-SHA256 webhook signature verification, and a pessimistic-locked double-entry accounting ledger inside ACID database transactions.
 
+In distributed e-commerce and fintech platforms, network timeouts and retries present two major risks:
+1. **The Double-Charge Problem**: A client submits a checkout request, the network connection drops or times out before receiving the acknowledgment, and the client automatically retries. Without proper concurrency controls, the user is charged twice.
+2. **Ledger Discrepancies**: Financial records must adhere to strict accounting standards where every debit has a matching credit. Lost updates, non-atomic database writes, or unhandled failures leave account balances corrupted.
 ---
 
 ## 3. Core Architectural Capabilities
