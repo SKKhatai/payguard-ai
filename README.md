@@ -1,13 +1,24 @@
+# PayGuard AI — Distributed Idempotent Payment & Financial Ledger Engine
 # PayGuard  Distributed Idempotent Payment & Financial Ledger Engine
 
-An enterprise-grade payment and financial settlement microservice built with **Java 21**, **Spring Boot 3.4**, and **PostgreSQL**. Engineered to eliminate duplicate payment processing across distributed networks and maintain an immutable, mathematically balanced double-entry accounting ledger.
+An enterprise-grade payment and financial settlement microservice built with **Java 21**, **Spring Boot 3.4**, **Stripe Java SDK**, and **PostgreSQL**. Engineered to eliminate duplicate payment processing across distributed networks, verify asynchronous payment webhooks, and maintain an immutable, mathematically balanced double-entry accounting ledger.
 
 ---
 
 ## 1. System Architecture
+
+![PayGuard System Architecture](assets/payguard-architecture-dark.png)
+
 ---
 
 ## 2. Problem Statement & Engineering Challenges
+
+In distributed e-commerce and fintech platforms, network timeouts and retries present three core risks:
+1. **The Double-Charge Problem**: A client submits a checkout request, the network connection drops before receiving an acknowledgment, and the client retries. Without atomic idempotency controls, the customer is charged multiple times.
+2. **Webhook Spoofing & Duplicate Deliveries**: Payment gateways deliver asynchronous settlement and refund events that can be replayed or forged if raw payloads are not cryptographically verified and deduplicated.
+3. **Ledger Discrepancies**: Financial records must satisfy strict double-entry invariants where every debit has an equal credit. Lost updates or non-atomic writes corrupt account balances.
+
+**PayGuard AI** solves these challenges using an atomic idempotency state machine, HMAC-SHA256 webhook signature verification, and a pessimistic-locked double-entry accounting ledger inside ACID database transactions.
 
 In distributed e-commerce and fintech platforms, network timeouts and retries present two major risks:
 1. **The Double-Charge Problem**: A client submits a checkout request, the network connection drops or times out before receiving the acknowledgment, and the client automatically retries. Without proper concurrency controls, the user is charged twice.
@@ -16,34 +27,40 @@ In distributed e-commerce and fintech platforms, network timeouts and retries pr
 
 ## 3. Core Architectural Capabilities
 
-### A. Idempotency Key State Machine & Tamper Protection
-- **Unique Atomic Lock**: Accepts an `Idempotency-Key` HTTP header. Before processing, the service locks the key in PostgreSQL / Redis with an `IN_PROGRESS` status.
-- **Payload Tampering Detection**: Calculates a SHA-256 hash of the incoming request body. If a client attempts to reuse a previous idempotency key with modified parameters (e.g., changed currency or amount), the request is rejected immediately with `422 Unprocessable Entity`.
-- **Zero-Latency Replay**: Once completed, the original JSON response is cached. Subsequent network retries with the same key immediately return the cached receipt (`idempotentReplay: true`) with zero downstream processing overhead.
+### A. Idempotency Key State Machine & Tamper Protection (Implemented)
+- **Atomic Lock Lifecycle**: Accepts an `Idempotency-Key` HTTP header and manages key states (`IN_PROGRESS`, `COMPLETED`, `FAILED`) in persistent storage. Concurrent in-flight duplicates return `409 Conflict`, and failed attempts automatically release locks for safe retry.
+- **Payload Tampering Detection**: Computes a SHA-256 hash of each request body. Reusing an existing key with modified fields (such as an altered amount) is rejected with `422 Unprocessable Entity`.
+- **Zero-Latency Replay**: Completed transactions cache their response so network retries return the saved receipt (`idempotentReplay: true`) without re-charging the payment gateway.
 
-### B. Double-Entry Accounting Ledger
-- **Strict Invariant**: Enforces the fundamental accounting equation on every transaction:
+### B. Double-Entry Accounting Ledger (Implemented)
+- **Strict Invariant**: Enforces the zero-sum accounting equation on every transaction:
   $$\sum \text{Debits} = \sum \text{Credits}$$
-- **ACID Boundaries & Pessimistic Locking**: Ledger accounts are queried with `PESSIMISTIC_WRITE` locks during updates to prevent race conditions or phantom updates during high-throughput checkout spikes.
-- **Auditable Chart of Accounts**:
+- **ACID Boundaries & Pessimistic Locking**: Ledger accounts are locked via `PESSIMISTIC_WRITE` during updates inside `@Transactional` boundaries to prevent lost updates under concurrent load.
+- **Chart of Accounts**:
   - `CUSTOMER_RECEIVABLE` (Asset Account)
   - `MERCHANT_REVENUE` (Revenue Account)
   - `STRIPE_FEES` (Expense Account)
   - `REFUND_PAYABLE` (Liability Account)
 
-### C. AI-Powered Policy & Dispute Resolution (RAG)
-- **Vector Search with pgvector**: Ingests organizational refund and cancellation policy terms into PostgreSQL embeddings.
-- **Automated Dispute Evaluation**: When a customer files a dispute (e.g. timeout during order fulfillment), the service retrieves relevant policy clauses and prompts an LLM to generate a structured JSON refund verdict (`APPROVED`, `REJECTED`, or `MANUAL_REVIEW`).
+### C. Stripe Test Mode & HMAC-SHA256 Webhooks (Implemented)
+- **Gateway Abstraction (`StripePaymentGateway`)**: Integrates `com.stripe:stripe-java` (`PaymentIntent.create`) forwarding `Idempotency-Key` when `STRIPE_API_KEY` is provided, with a built-in deterministic test simulator (`pi_sim_...`) for zero-dependency offline execution.
+- **Webhook Verification (`POST /api/v1/webhooks/stripe`)**: Validates raw incoming webhook payloads against the `Stripe-Signature` header using HMAC-SHA256 (`Webhook.constructEvent`), deduplicates events by `event.id`, settles `payment_intent.succeeded`, and posts balanced ledger reversals on `charge.refunded`.
+
+### D. Phase 2 Roadmap (In Progress)
+- **Redis Distributed Lock & Cache**: Fast-path `SETNX` locking and 24-hour TTL replay caching using the `redis:7-alpine` service in `docker-compose.yml`.
+- **AI Dispute & Policy Resolver (Spring AI + `pgvector`)**: Semantic indexing of merchant refund policies into PostgreSQL `pgvector` embeddings and structured LLM refund verdicts (`APPROVED`, `REJECTED`, `MANUAL_REVIEW`).
+- **AWS Serverless Integration**: S3 policy ingestion triggers and scheduled Lambda jobs for daily ledger reconciliation and stale lock cleanup.
 
 ---
 
 ## 4. Tech Stack
 
-- **Language & Runtime**: Java 21 / 25
-- **Framework**: Spring Boot 3.4
-- **Persistence**: Spring Data JPA, Hibernate, PostgreSQL 16 (with `pgvector`), Redis 7, H2 (for local dev)
+- **Language & Runtime**: Java 21
+- **Framework**: Spring Boot 3.4 (Web, Data JPA, Validation, Actuator)
+- **Payment Gateway**: Stripe Java SDK (`stripe-java:28.2.0`)
+- **Persistence**: PostgreSQL 16 (`pgvector`), Redis 7 (via Docker Compose), H2 (zero-setup local dev & test profile)
 - **Build System**: Gradle 9.0
-- **Testing**: JUnit 5, Spring Boot Test
+- **Testing**: JUnit 5, Mockito, Spring MockMvc, multi-threaded concurrency suite
 
 ---
 
@@ -51,18 +68,24 @@ In distributed e-commerce and fintech platforms, network timeouts and retries pr
 
 ### Run with In-Memory Database (Zero Setup)
 ```bash
-# Clone the repository
 git clone https://github.com/SKKhatai/payguard-ai.git
 cd payguard-ai
 
-# Build and run with Gradle wrapper
+# Run full test suite (9 tests across 4 suites)
+./gradlew test
+
+# Start application locally on port 8080
 ./gradlew bootRun
 ```
-The service will start on `http://localhost:8080`.
 
-### Run with Docker (PostgreSQL 16 + Redis 7)
+### Run with Stripe Test Mode & PostgreSQL (Docker Compose)
 ```bash
 docker compose up -d
+
+# Optional: configure Stripe Test Mode keys
+export STRIPE_API_KEY=sk_test_your_key
+export STRIPE_WEBHOOK_SECRET=whsec_your_secret
+
 ./gradlew bootRun --args='--spring.profiles.active=postgres'
 ```
 
@@ -76,74 +99,44 @@ curl -X POST http://localhost:8080/api/v1/payments \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: pay-req-9901" \
   -d '{
-    "bookingReference": "ORD-77412",
+    "orderReference": "ORD-77412",
     "customerId": "CUST-1044",
     "amount": 250.00,
     "currency": "USD",
-    "paymentMethodToken": "tok_visa_valid"
+    "paymentMethodToken": "pm_card_visa"
   }'
 ```
 
-**Response (HTTP 201 Created):**
+**Response (`201 Created`):**
 ```json
 {
-  "paymentId": "pi_8a7d11f99c",
-  "bookingReference": "ORD-77412",
+  "paymentId": "pi_sim_8a7d11f99c",
+  "orderReference": "ORD-77412",
   "amount": 250.00,
   "currency": "USD",
   "status": "SUCCEEDED",
   "transactionId": "5f64d0bb-698e-49b2-a083-d98c6913e712",
-  "processedAt": "2026-11-29T19:57:47.120",
+  "processedAt": "2026-12-12T16:18:52.120",
   "idempotentReplay": false
 }
 ```
 
----
-
-### 2. Network Retry with Same Idempotency Key (Safe Instant Replay)
-```bash
-curl -X POST http://localhost:8080/api/v1/payments \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: pay-req-9901" \
-  -d '{
-    "bookingReference": "ORD-77412",
-    "customerId": "CUST-1044",
-    "amount": 250.00,
-    "currency": "USD",
-    "paymentMethodToken": "tok_visa_valid"
-  }'
-```
-
-**Response (HTTP 200 OK):**
-```json
-{
-  "paymentId": "pi_8a7d11f99c",
-  "bookingReference": "ORD-77412",
-  "amount": 250.00,
-  "currency": "USD",
-  "status": "SUCCEEDED",
-  "transactionId": "5f64d0bb-698e-49b2-a083-d98c6913e712",
-  "processedAt": "2026-11-29T19:57:47.120",
-  "idempotentReplay": true
-}
-```
-*`idempotentReplay: true` confirms the payment was not double-charged.*
-
----
+### 2. Retry with the Same Idempotency Key (Instant Replay)
+Repeating the exact same request returns **`200 OK`** with `"idempotentReplay": true` and the identical `paymentId` and `transactionId`—guaranteeing the customer is never double-charged.
 
 ### 3. Audit Double-Entry Ledger Entries
 ```bash
 curl -X GET http://localhost:8080/api/v1/ledger/transactions/ORD-77412
 ```
 
-**Response (HTTP 200 OK):**
+**Response (`200 OK`):**
 ```json
 [
   {
     "transactionId": "5f64d0bb-698e-49b2-a083-d98c6913e712",
     "referenceId": "ORD-77412",
-    "description": "Order payment for reference ORD-77412 (Gateway ID: pi_8a7d11f99c)",
-    "createdAt": "2026-11-29T19:57:47.118",
+    "description": "Payment for order ORD-77412 (Gateway: pi_sim_8a7d11f99c)",
+    "createdAt": "2026-12-12T16:18:52.118",
     "entries": [
       {
         "accountNumber": "CUSTOMER_RECEIVABLE",
@@ -162,11 +155,17 @@ curl -X GET http://localhost:8080/api/v1/ledger/transactions/ORD-77412
 ]
 ```
 
+### 4. Stripe Webhook Endpoint
+- **Endpoint**: `POST /api/v1/webhooks/stripe`
+- **Header**: `Stripe-Signature` (verified via HMAC-SHA256 against raw payload)
+- **Handled Events**: `payment_intent.succeeded`, `charge.refunded` (posts balanced ledger reversal entries and deduplicates replayed events)
+
 ---
 
-## 7. Resume Summary (Copy & Paste)
+## 7. Automated Test Coverage
 
-- **Engineered an Idempotent Payment & Financial Ledger Engine** using Java 21 and Spring Boot 3.4 to prevent duplicate financial transactions under concurrent network retries.
-- **Implemented an immutable Double-Entry Accounting System** in PostgreSQL enforcing mathematical balance invariants ($\sum \text{Debits} = \sum \text{Credits}$) under ACID transaction boundaries with pessimistic locking.
-- **Developed a RAG-based automated dispute evaluation pipeline** using pgvector to semantically index organizational refund policies and generate structured decision models.
-- **Designed a clean RESTful architecture** with SHA-256 request payload verification and automated integration test suites validating sub-second idempotency replays.
+Run `./gradlew test` to execute all **9 tests across 4 suites**:
+- **`ConcurrencyIdempotencyTest`**: Fires 10 concurrent threads with the same `Idempotency-Key` and verifies only 1 charge and 1 ledger transaction are created.
+- **`PaymentAndWebhookControllerTest`**: MockMvc integration tests covering `201`/`200` replays, `400` missing headers, `422` payload tampering, HMAC-SHA256 webhook verification, event deduplication, and refund reversals.
+- **`DoubleEntryLedgerServiceTest`**: Mockito unit tests enforcing `ImbalancedLedgerException`, minimum entry validation, `AccountNotFoundException`, and balanced debit/credit updates.
+- **`PayguardApplicationTests`**: End-to-end idempotent execution, replay verification, and payload tamper rejection.
