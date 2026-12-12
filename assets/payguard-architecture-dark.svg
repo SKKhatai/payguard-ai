@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000" style="background:#0b1120; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <marker id="arrowBlue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#fb923c"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#c084fc"/>
+    </marker>
+    <marker id="arrowIndigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <!-- DARK DOT GRID BACKGROUND -->
+  <rect width="1500" height="1000" fill="#0b1120"/>
+  <pattern id="darkGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="0.9" fill="#1e293b"/>
+  </pattern>
+  <rect width="1500" height="1000" fill="url(#darkGrid)"/>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <g transform="translate(40, 20)">
+    <rect width="1420" height="62" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="22" y="31" font-size="20" font-weight="800" fill="url(#titleGrad)">PayGuard AI &#8212; Distributed Payment Gateway &amp; Financial Ledger</text>
+    <text x="22" y="49" font-size="11.5" fill="#94a3b8">High-Level System Architecture: Idempotent API Engine, Double-Entry Ledger, and RAG Dispute Resolution</text>
+
+    <!-- Stack Badges -->
+    <g transform="translate(1016, 18)">
+      <rect x="0" y="0" width="68" height="26" rx="5" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+      <text x="34" y="17" font-size="11" font-weight="700" fill="#4ade80" text-anchor="middle">Java 21</text>
+
+      <rect x="76" y="0" width="98" height="26" rx="5" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+      <text x="125" y="17" font-size="11" font-weight="700" fill="#7dd3fc" text-anchor="middle">Spring Boot 3</text>
+
+      <rect x="182" y="0" width="92" height="26" rx="5" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+      <text x="228" y="17" font-size="11" font-weight="700" fill="#a5b4fc" text-anchor="middle">PostgreSQL</text>
+
+      <rect x="282" y="0" width="98" height="26" rx="5" fill="#450a0a" stroke="#f87171" stroke-width="1"/>
+      <text x="331" y="17" font-size="11" font-weight="700" fill="#fca5a5" text-anchor="middle">Redis / RAG</text>
+    </g>
+  </g>
+
+  <!-- ==================== TOP SWIMLANE: EXTERNAL SERVICES ==================== -->
+  <g transform="translate(40, 102)">
+    <rect width="1420" height="92" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,5"/>
+    <rect x="16" y="-10" width="160" height="20" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <text x="96" y="4" font-size="10.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">EXTERNAL SERVICES</text>
+
+    <!-- 1. Stripe Test API -->
+    <g transform="translate(20, 20)">
+      <rect width="214" height="56" rx="6" fill="#1e293b" stroke="#6366f1" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="10" y="10" width="36" height="36" rx="6" fill="#4f46e5"/>
+      <text x="28" y="34" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">S</text>
+      <text x="56" y="25" font-size="12" font-weight="700" fill="#f8fafc">Stripe Test API</text>
+      <text x="56" y="41" font-size="10" fill="#a5b4fc">PaymentIntent Engine</text>
+    </g>
+
+    <!-- 2. Webhook Events -->
+    <g transform="translate(252, 20)">
+      <rect width="214" height="56" rx="6" fill="#1e293b" stroke="#818cf8" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="10" y="10" width="36" height="36" rx="6" fill="#6366f1"/>
+      <path d="M 19 24 L 37 24 M 33 20 L 37 24 L 33 28 M 37 32 L 19 32 M 23 28 L 19 32 L 23 36" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="56" y="25" font-size="12" font-weight="700" fill="#f8fafc">Webhook Events</text>
+      <text x="56" y="41" font-size="10" fill="#94a3b8">HMAC-SHA256 Signed</text>
+    </g>
+
+    <!-- 3. Card Networks -->
+    <g transform="translate(484, 20)">
+      <rect width="214" height="56" rx="6" fill="#1e293b" stroke="#0ea5e9" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="10" y="10" width="36" height="36" rx="6" fill="#0284c7"/>
+      <rect x="17" y="20" width="22" height="16" rx="2" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+      <line x1="17" y1="25" x2="39" y2="25" stroke="#ffffff" stroke-width="1.6"/>
+      <text x="56" y="25" font-size="12" font-weight="700" fill="#f8fafc">Card Networks</text>
+      <text x="56" y="41" font-size="10" fill="#7dd3fc">Visa / Mastercard / Amex</text>
+    </g>
+
+    <!-- 4. Foundation LLM API -->
+    <g transform="translate(716, 20)">
+      <rect width="220" height="56" rx="6" fill="#1e293b" stroke="#a855f7" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="10" y="10" width="36" height="36" rx="6" fill="#7e22ce"/>
+      <circle cx="28" cy="28" r="8" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+      <circle cx="28" cy="28" r="3" fill="#ffffff"/>
+      <text x="56" y="25" font-size="12" font-weight="700" fill="#f8fafc">Foundation LLM API</text>
+      <text x="56" y="41" font-size="10" fill="#d8b4fe">Bedrock / Claude / Gemini</text>
+    </g>
+
+    <!-- 5. AWS S3 & Lambda -->
+    <g transform="translate(954, 20)">
+      <rect width="220" height="56" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="10" y="10" width="36" height="36" rx="6" fill="#d97706"/>
+      <path d="M 22 36 L 28 20 L 34 36 M 25 30 L 31 30" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="56" y="25" font-size="12" font-weight="700" fill="#f8fafc">AWS S3 &amp; Lambda</text>
+      <text x="56" y="41" font-size="10" fill="#fcd34d">Policy Docs &amp; Cleanup</text>
+    </g>
+
+    <!-- 6. Notifications -->
+    <g transform="translate(1192, 20)">
+      <rect width="208" height="56" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="10" y="10" width="36" height="36" rx="6" fill="#059669"/>
+      <rect x="18" y="21" width="20" height="14" rx="2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M 18 22 L 28 29 L 38 22" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="56" y="25" font-size="12" font-weight="700" fill="#f8fafc">Notifications</text>
+      <text x="56" y="41" font-size="10" fill="#6ee7b7">Receipts &amp; Alerts</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== SUBSYSTEM 1: CLIENT & INGRESS (LEFT) ==================== -->
+  <g transform="translate(40, 236)">
+    <rect width="256" height="736" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,5"/>
+    <rect x="14" y="-10" width="224" height="20" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="126" y="4" font-size="10.5" font-weight="700" fill="#38bdf8" text-anchor="middle">1. CLIENT &amp; INGRESS SUBSYSTEM</text>
+
+    <!-- Card 1: Checkout Client -->
+    <g transform="translate(16, 28)">
+      <rect width="224" height="108" rx="6" fill="#1e293b" stroke="#0284c7" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="12" width="32" height="32" rx="6" fill="#0284c7"/>
+      <rect x="22" y="18" width="12" height="20" rx="2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <line x1="26" y1="34" x2="30" y2="34" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="52" y="26" font-size="12.5" font-weight="700" fill="#f8fafc">Checkout Client</text>
+      <text x="52" y="41" font-size="10" fill="#94a3b8">Web &amp; Mobile Apps</text>
+      <line x1="12" y1="54" x2="212" y2="54" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="72" font-size="10" font-weight="600" fill="#38bdf8">Header: Idempotency-Key</text>
+      <text x="14" y="88" font-size="10" fill="#cbd5e1">POST /api/v1/payments</text>
+    </g>
+
+    <!-- Card 2: Network Retry Trigger -->
+    <g transform="translate(16, 156)">
+      <rect width="224" height="106" rx="6" fill="#1c1917" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,4" filter="url(#cardShadow)"/>
+      <rect x="12" y="12" width="32" height="32" rx="6" fill="#d97706"/>
+      <path d="M 30 19 L 23 29 L 29 29 L 26 37 L 34 27 L 28 27 Z" fill="#ffffff"/>
+      <text x="52" y="26" font-size="12" font-weight="700" fill="#fbbf24">Network Retry Trigger</text>
+      <text x="52" y="41" font-size="10" fill="#fcd34d">Connection Timeout Replay</text>
+      <line x1="12" y1="54" x2="212" y2="54" stroke="#451a03" stroke-width="1"/>
+      <text x="14" y="72" font-size="10" fill="#e7e5e4">Re-sends request on timeout</text>
+      <text x="14" y="88" font-size="10" font-weight="600" fill="#fbbf24">Identical Idempotency Key</text>
+    </g>
+
+    <!-- Card 3: API Gateway / ALB -->
+    <g transform="translate(16, 284)">
+      <rect width="224" height="84" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="12" width="32" height="32" rx="6" fill="#334155"/>
+      <path d="M 20 28 L 36 28 M 28 20 L 28 36 M 22 22 L 34 34 M 34 22 L 22 34" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="52" y="26" font-size="12.5" font-weight="700" fill="#f8fafc">API Gateway / ALB</text>
+      <text x="52" y="41" font-size="10" fill="#94a3b8">Rate Limiting &amp; TLS Term</text>
+      <text x="14" y="66" font-size="9.5" fill="#cbd5e1">Routes requests + Auth headers</text>
+    </g>
+
+    <!-- Card 4: Dispute Portal -->
+    <g transform="translate(16, 554)">
+      <rect width="224" height="114" rx="6" fill="#1e1b2e" stroke="#a855f7" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="12" width="32" height="32" rx="6" fill="#7e22ce"/>
+      <path d="M 20 24 L 36 24 M 28 20 L 28 36 M 22 36 L 34 36" stroke="#ffffff" stroke-width="1.6"/>
+      <text x="52" y="26" font-size="12.5" font-weight="700" fill="#e9d5ff">Dispute Portal</text>
+      <text x="52" y="41" font-size="10" fill="#c084fc">Refund &amp; Claim Intake</text>
+      <line x1="12" y1="54" x2="212" y2="54" stroke="#3b0764" stroke-width="1"/>
+      <text x="14" y="72" font-size="10" fill="#f3e8ff">POST /api/v1/disputes</text>
+      <text x="14" y="88" font-size="9.5" fill="#c084fc">&#8220;Charged twice on timeout&#8221;</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== SUBSYSTEM 2: PAYGUARD CORE SERVICES (CENTER) ==================== -->
+  <g transform="translate(376, 236)">
+    <rect width="610" height="736" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6,5"/>
+    <rect x="14" y="-10" width="296" height="20" rx="4" fill="#0f172a" stroke="#22c55e" stroke-width="1"/>
+    <text x="162" y="4" font-size="10.5" font-weight="700" fill="#4ade80" text-anchor="middle">2. PAYGUARD CORE SERVICES (SPRING BOOT 3)</text>
+
+    <!-- Box 1: Controller Layer -->
+    <g transform="translate(18, 26)">
+      <rect width="574" height="58" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="13" width="32" height="32" rx="6" fill="#15803d"/>
+      <path d="M 28 20 C 33 20 36 23 36 28 C 36 34 32 37 26 37 C 21 37 20 32 22 27 C 24 23 26 20 28 20 Z" fill="#4ade80"/>
+      <text x="54" y="27" font-size="12.5" font-weight="700" fill="#f8fafc">REST API Ingress Layer (Controllers)</text>
+      <text x="54" y="44" font-size="10.5" fill="#94a3b8">PaymentController &amp; LedgerController &#8226; @Valid &#8226; @RestControllerAdvice</text>
+    </g>
+
+    <!-- Box 2: Idempotency Service -->
+    <g transform="translate(18, 100)">
+      <rect width="574" height="154" rx="6" fill="#0c192c" stroke="#0284c7" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="10" width="28" height="28" rx="6" fill="#0284c7"/>
+      <rect x="20" y="22" width="12" height="10" rx="2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M 22 22 L 22 19 A 4 4 0 0 1 30 19 L 30 22" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="48" y="23" font-size="12.5" font-weight="700" fill="#38bdf8">Idempotency &amp; State Engine (IdempotencyService)</text>
+      <text x="48" y="36" font-size="10" fill="#94a3b8">Guarantees exactly-once execution across retries &amp; concurrent threads</text>
+
+      <!-- Step A -->
+      <g transform="translate(14, 48)">
+        <rect width="172" height="52" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="10" y="18" font-size="10.5" font-weight="700" fill="#7dd3fc">Step A: Payload Hash</text>
+        <text x="10" y="32" font-size="9.5" fill="#94a3b8">SHA-256 request digest</text>
+        <text x="10" y="45" font-size="9" fill="#38bdf8">Detects tampered payloads</text>
+      </g>
+
+      <!-- Step B -->
+      <g transform="translate(200, 48)">
+        <rect width="174" height="52" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="10" y="18" font-size="10.5" font-weight="700" fill="#fcd34d">Step B: Atomic Lock</text>
+        <text x="10" y="32" font-size="9.5" fill="#94a3b8">Unique DB key / Redis lock</text>
+        <text x="10" y="45" font-size="9" fill="#fbbf24">Status: IN_PROGRESS</text>
+      </g>
+
+      <!-- Step C -->
+      <g transform="translate(388, 48)">
+        <rect width="172" height="52" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="10" y="18" font-size="10.5" font-weight="700" fill="#4ade80">Step C: Instant Replay</text>
+        <text x="10" y="32" font-size="9.5" fill="#94a3b8">If COMPLETED:</text>
+        <text x="10" y="45" font-size="9" fill="#4ade80">Return cached 200 OK</text>
+      </g>
+
+      <!-- Decision Rules Bar -->
+      <rect x="14" y="108" width="546" height="36" rx="5" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+      <text x="24" y="123" font-size="9.5" font-weight="700" fill="#e2e8f0">Guards:</text>
+      <text x="72" y="123" font-size="9.5" fill="#f87171">&#8226; In-flight lock &#8594; 409 Conflict</text>
+      <text x="256" y="123" font-size="9.5" fill="#fbbf24">&#8226; Altered amount &#8594; 422 Unprocessable</text>
+      <text x="24" y="137" font-size="9" fill="#4ade80">&#8226; New key &#8594; Lock acquired, proceed to Payment Processing &amp; Ledger</text>
+    </g>
+
+    <!-- Box 3: Payment Processing Service -->
+    <g transform="translate(18, 270)">
+      <rect width="574" height="84" rx="6" fill="#1e293b" stroke="#6366f1" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="10" width="28" height="28" rx="6" fill="#4f46e5"/>
+      <rect x="18" y="18" width="16" height="12" rx="2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <line x1="18" y1="22" x2="34" y2="22" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="48" y="23" font-size="12.5" font-weight="700" fill="#a5b4fc">Payment Processing Service (PaymentProcessingService)</text>
+      <text x="48" y="36" font-size="10" fill="#94a3b8">Coordinates external payment authorization &amp; ledger settlement</text>
+      <line x1="12" y1="46" x2="562" y2="46" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="61" font-size="9.5" fill="#e2e8f0">&#8226; Authorizes payment intent via gateway &amp; verifies HMAC-SHA256 webhooks</text>
+      <text x="16" y="75" font-size="9.5" fill="#cbd5e1">&#8226; Commits balanced journal transaction &amp; marks idempotency key COMPLETED</text>
+    </g>
+
+    <!-- Box 4: Double-Entry Ledger Engine -->
+    <g transform="translate(18, 370)">
+      <rect width="574" height="148" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="10" width="28" height="28" rx="6" fill="#16a34a"/>
+      <path d="M 18 20 L 34 20 M 26 16 L 26 32 M 20 32 L 32 32" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="48" y="23" font-size="12.5" font-weight="700" fill="#4ade80">Double-Entry Accounting Ledger (DoubleEntryLedgerService)</text>
+      <text x="48" y="36" font-size="10" fill="#bbf7d0">Enforces zero-sum monetary invariant across immutable journal entries</text>
+
+      <rect x="14" y="46" width="546" height="28" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+      <text x="24" y="64" font-size="10.5" font-weight="700" fill="#a7f3d0">Accounting Invariant: Sum(Debits) == Sum(Credits) [@Transactional + PESSIMISTIC_WRITE]</text>
+
+      <!-- DEBIT -->
+      <g transform="translate(14, 82)">
+        <rect width="266" height="54" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+        <text x="12" y="18" font-size="10.5" font-weight="700" fill="#38bdf8">DEBIT Entry (Asset Account)</text>
+        <text x="12" y="33" font-size="9.5" fill="#f8fafc">Account: CUSTOMER_RECEIVABLE</text>
+        <text x="12" y="46" font-size="9" fill="#4ade80">Balance: +$250.00 (Funds receivable)</text>
+      </g>
+
+      <!-- CREDIT -->
+      <g transform="translate(294, 82)">
+        <rect width="266" height="54" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+        <text x="12" y="18" font-size="10.5" font-weight="700" fill="#4ade80">CREDIT Entry (Revenue Account)</text>
+        <text x="12" y="33" font-size="9.5" fill="#f8fafc">Account: MERCHANT_REVENUE</text>
+        <text x="12" y="46" font-size="9" fill="#4ade80">Balance: -$250.00 (Balances ledger to 0)</text>
+      </g>
+    </g>
+
+    <!-- Box 5: AI Dispute & Policy Resolver -->
+    <g transform="translate(18, 534)">
+      <rect width="574" height="178" rx="6" fill="#1e1035" stroke="#a855f7" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="10" width="28" height="28" rx="6" fill="#9333ea"/>
+      <circle cx="26" cy="24" r="7" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="26" cy="24" r="2.5" fill="#ffffff"/>
+      <text x="48" y="23" font-size="12.5" font-weight="700" fill="#d8b4fe">AI Dispute &amp; Policy Resolver (Spring AI + RAG)</text>
+      <text x="48" y="36" font-size="10" fill="#c084fc">Semantic policy retrieval &amp; structured refund decision engine (Phase 2)</text>
+
+      <!-- 1. Vector Retrieval -->
+      <g transform="translate(14, 46)">
+        <rect width="172" height="64" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="10" y="18" font-size="10.5" font-weight="700" fill="#c084fc">1. Vector Retrieval</text>
+        <text x="10" y="33" font-size="9" fill="#94a3b8">pgvector cosine search</text>
+        <text x="10" y="46" font-size="9" fill="#94a3b8">matches relevant</text>
+        <text x="10" y="58" font-size="9" fill="#d8b4fe">Refund Policy clauses</text>
+      </g>
+
+      <!-- 2. LLM Reasoning -->
+      <g transform="translate(200, 46)">
+        <rect width="174" height="64" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="10" y="18" font-size="10.5" font-weight="700" fill="#f472b6">2. LLM Reasoning</text>
+        <text x="10" y="33" font-size="9" fill="#94a3b8">Injects dispute claim +</text>
+        <text x="10" y="46" font-size="9" fill="#94a3b8">retrieved policy context</text>
+        <text x="10" y="58" font-size="9" fill="#f472b6">into Prompt Template</text>
+      </g>
+
+      <!-- 3. JSON Decision -->
+      <g transform="translate(388, 46)">
+        <rect width="172" height="64" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="10" y="18" font-size="10.5" font-weight="700" fill="#4ade80">3. JSON Decision</text>
+        <text x="10" y="33" font-size="8.5" fill="#a7f3d0">{ verdict: APPROVED,</text>
+        <text x="10" y="45" font-size="8.5" fill="#a7f3d0">  refund: 250.00,</text>
+        <text x="10" y="57" font-size="8.5" fill="#a7f3d0">  rule: 24HR_CANCEL }</text>
+      </g>
+
+      <rect x="14" y="120" width="546" height="46" rx="5" fill="#111827" stroke="#3b0764" stroke-width="1"/>
+      <text x="22" y="138" font-size="9.5" font-weight="700" fill="#e9d5ff">Closed-Loop Refund Settlement:</text>
+      <text x="22" y="153" font-size="9" fill="#cbd5e1">Approved claims trigger gateway refund &amp; post reversal rows (Debit: Revenue / Credit: Refund Payable).</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== SUBSYSTEM 3: STORAGE & PERSISTENCE (RIGHT) ==================== -->
+  <g transform="translate(1066, 236)">
+    <rect width="394" height="736" rx="8" fill="#0f172a" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="6,5"/>
+    <rect x="14" y="-10" width="234" height="20" rx="4" fill="#0f172a" stroke="#0ea5e9" stroke-width="1"/>
+    <text x="131" y="4" font-size="10.5" font-weight="700" fill="#38bdf8" text-anchor="middle">3. PERSISTENT STORAGE SUBSYSTEM</text>
+
+    <!-- Card 1: Redis 7 -->
+    <g transform="translate(18, 28)">
+      <rect width="358" height="122" rx="6" fill="#2a0a0a" stroke="#ef4444" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="12" width="32" height="32" rx="6" fill="#dc2626"/>
+      <text x="28" y="34" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">R</text>
+      <text x="52" y="26" font-size="12.5" font-weight="700" fill="#fca5a5">Redis 7 (Distributed Lock &amp; Cache)</text>
+      <text x="52" y="41" font-size="10" fill="#f87171">Sub-millisecond Reads &#8226; TTL: 24 Hours</text>
+      <line x1="12" y1="52" x2="346" y2="52" stroke="#7f1d1d" stroke-width="1"/>
+      <text x="16" y="69" font-size="9.5" fill="#f8fafc">&#8226; Fast Lock Acquisition (SETNX key in_progress)</text>
+      <text x="16" y="84" font-size="9.5" fill="#e2e8f0">&#8226; Cached Response Store (Instant 200 Replay)</text>
+      <text x="16" y="99" font-size="9.5" fill="#cbd5e1">&#8226; Offloads database read traffic during retry spikes</text>
+      <text x="16" y="113" font-size="9" fill="#fca5a5">&#8226; Automatic TTL eviction for expired keys</text>
+    </g>
+
+    <!-- Card 2: PostgreSQL 16 + pgvector -->
+    <g transform="translate(18, 166)">
+      <rect width="358" height="552" rx="6" fill="#0c192c" stroke="#0284c7" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="12" y="12" width="32" height="32" rx="6" fill="#0284c7"/>
+      <ellipse cx="28" cy="21" rx="8" ry="3.5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M 20 21 L 20 34 C 20 36 36 36 36 34 L 36 21" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M 20 27.5 C 20 29.5 36 29.5 36 27.5" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="52" y="26" font-size="12.5" font-weight="700" fill="#7dd3fc">PostgreSQL 16 + pgvector</text>
+      <text x="52" y="41" font-size="10" fill="#38bdf8">ACID Relational Ledger &amp; Vector Store</text>
+      <line x1="12" y1="52" x2="346" y2="52" stroke="#1e3a8a" stroke-width="1"/>
+
+      <!-- Table 1: idempotency_records -->
+      <g transform="translate(12, 62)">
+        <rect width="334" height="94" rx="5" fill="#111827" stroke="#334155" stroke-width="1"/>
+        <rect width="334" height="22" rx="5" fill="#1e293b"/>
+        <text x="10" y="15" font-size="10.5" font-weight="700" fill="#38bdf8">TABLE: idempotency_records</text>
+        <text x="10" y="36" font-size="9.5" font-weight="600" fill="#f8fafc">PK: idempotency_key (VARCHAR 128)</text>
+        <text x="10" y="50" font-size="9" fill="#94a3b8">&#8226; request_hash (VARCHAR 64, SHA-256)</text>
+        <text x="10" y="64" font-size="9" fill="#94a3b8">&#8226; status (IN_PROGRESS, COMPLETED, FAILED)</text>
+        <text x="10" y="78" font-size="9" fill="#94a3b8">&#8226; response_body (TEXT) | status_code (INT)</text>
+        <text x="10" y="89" font-size="8.5" fill="#38bdf8">&#8226; Unique constraint prevents race conditions</text>
+      </g>
+
+      <!-- Table 2: ledger_accounts -->
+      <g transform="translate(12, 166)">
+        <rect width="334" height="94" rx="5" fill="#111827" stroke="#334155" stroke-width="1"/>
+        <rect width="334" height="22" rx="5" fill="#1e293b"/>
+        <text x="10" y="15" font-size="10.5" font-weight="700" fill="#4ade80">TABLE: ledger_accounts</text>
+        <text x="10" y="36" font-size="9.5" font-weight="600" fill="#f8fafc">PK: id (BIGSERIAL)</text>
+        <text x="10" y="50" font-size="9" fill="#94a3b8">&#8226; account_number (UNIQUE, e.g. MERCHANT_REVENUE)</text>
+        <text x="10" y="64" font-size="9" fill="#94a3b8">&#8226; balance (NUMERIC 19,4) | currency (USD)</text>
+        <text x="10" y="78" font-size="9" fill="#94a3b8">&#8226; version (@Version + PESSIMISTIC_WRITE lock)</text>
+        <text x="10" y="89" font-size="8.5" fill="#4ade80">&#8226; Row-level lock eliminates lost balance updates</text>
+      </g>
+
+      <!-- Table 3: journal_entries & transactions -->
+      <g transform="translate(12, 270)">
+        <rect width="334" height="96" rx="5" fill="#111827" stroke="#334155" stroke-width="1"/>
+        <rect width="334" height="22" rx="5" fill="#1e293b"/>
+        <text x="10" y="15" font-size="10.5" font-weight="700" fill="#4ade80">TABLE: journal_entries &amp; ledger_transactions</text>
+        <text x="10" y="36" font-size="9.5" font-weight="600" fill="#f8fafc">PK: id (UUID) | FK: transaction_id</text>
+        <text x="10" y="50" font-size="9" fill="#94a3b8">&#8226; account_id (FK to ledger_accounts)</text>
+        <text x="10" y="64" font-size="9" fill="#94a3b8">&#8226; entry_type (DEBIT / CREDIT)</text>
+        <text x="10" y="78" font-size="9" fill="#94a3b8">&#8226; amount (NUMERIC 19,4) | created_at (TIMESTAMP)</text>
+        <text x="10" y="90" font-size="8.5" fill="#4ade80">&#8226; Append-only immutable financial audit log</text>
+      </g>
+
+      <!-- Table 4: vector_store -->
+      <g transform="translate(12, 376)">
+        <rect width="334" height="162" rx="5" fill="#111827" stroke="#334155" stroke-width="1"/>
+        <rect width="334" height="22" rx="5" fill="#1e293b"/>
+        <text x="10" y="15" font-size="10.5" font-weight="700" fill="#c084fc">TABLE: vector_store (pgvector)</text>
+        <text x="10" y="36" font-size="9.5" font-weight="600" fill="#f8fafc">PK: id (UUID)</text>
+        <text x="10" y="50" font-size="9" fill="#94a3b8">&#8226; policy_content (TEXT, policy chunks)</text>
+        <text x="10" y="64" font-size="9" fill="#94a3b8">&#8226; metadata (JSONB, policy codes &amp; tags)</text>
+        <text x="10" y="78" font-size="9" fill="#94a3b8">&#8226; embedding (VECTOR 1536 / 768)</text>
+        <text x="10" y="92" font-size="9" fill="#c084fc">&#8226; HNSW Index for cosine similarity (&lt;=&gt;)</text>
+        <line x1="10" y1="104" x2="324" y2="104" stroke="#1e293b" stroke-width="1"/>
+        <text x="10" y="120" font-size="9" font-weight="700" fill="#e2e8f0">Indexed Policy Rules:</text>
+        <text x="10" y="135" font-size="8.5" fill="#94a3b8">&#8226; 24-Hour Cancellation &amp; Fee Waiver Rules</text>
+        <text x="10" y="149" font-size="8.5" fill="#94a3b8">&#8226; Duplicate Charge &amp; Timeout Escalation Matrix</text>
+      </g>
+    </g>
+  </g>
+
+
+  <!-- ==================== ORTHOGONAL CONNECTORS & CLEAN GUTTER LABELS ==================== -->
+
+  <!-- 1. Client -> Controller (Gutter 1: x=280..394) -->
+  <path d="M 280 298 L 336 298 L 336 284 L 394 284" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="288" y="258" width="96" height="19" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="336" y="271" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle">1. POST /payments</text>
+
+  <!-- 2. Idempotency -> Redis Lock (Gutter 2 left lane x=1008) -->
+  <path d="M 968 404 L 1008 404 L 1008 322 L 1084 322" stroke="#fb923c" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+  <rect x="968" y="352" width="82" height="19" rx="4" fill="#0f172a" stroke="#fb923c" stroke-width="1"/>
+  <text x="1009" y="365" font-size="9" font-weight="700" fill="#fb923c" text-anchor="middle">2. Check / Lock</text>
+
+  <!-- 3. Payment Service -> External Stripe API (Gutter 2 right lane x=1058 -> Top corridor y=211 -> Stripe x=167, y=178) -->
+  <path d="M 968 546 L 1058 546 L 1058 211 L 167 211 L 167 178" stroke="#818cf8" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)"/>
+  <rect x="550" y="201" width="140" height="19" rx="4" fill="#0f172a" stroke="#818cf8" stroke-width="1"/>
+  <text x="620" y="214" font-size="9" font-weight="700" fill="#a5b4fc" text-anchor="middle">3. Authorize PaymentIntent</text>
+
+  <!-- 4. Double-Entry Ledger -> PostgreSQL Ledger Tables -->
+  <path d="M 968 678 L 1084 678" stroke="#4ade80" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="981" y="652" width="90" height="19" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="1"/>
+  <text x="1026" y="665" font-size="9" font-weight="700" fill="#4ade80" text-anchor="middle">4. Post Ledger</text>
+
+  <!-- 5. Cached Replay -> Client (dashed green) -->
+  <path d="M 394 304 L 336 304 L 336 330 L 280 330" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="288" y="338" width="96" height="19" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="1"/>
+  <text x="336" y="351" font-size="9" font-weight="700" fill="#4ade80" text-anchor="middle">5. 200 OK Replay</text>
+
+  <!-- 6. Dispute Portal -> AI Dispute Resolver -->
+  <path d="M 280 847 L 394 847" stroke="#c084fc" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+  <rect x="290" y="821" width="92" height="19" rx="4" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+  <text x="336" y="834" font-size="9" font-weight="700" fill="#c084fc" text-anchor="middle">6. Submit Claim</text>
+
+  <!-- 7. AI Dispute Resolver -> pgvector Table -->
+  <path d="M 968 847 L 1084 847" stroke="#c084fc" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+  <rect x="981" y="821" width="90" height="19" rx="4" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+  <text x="1026" y="834" font-size="9" font-weight="700" fill="#c084fc" text-anchor="middle">7. Vector Match</text>
+
+</svg>

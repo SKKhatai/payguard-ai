@@ -1,0 +1,31 @@
+package com.payguard.config;
+
+import com.payguard.model.AccountType;
+import com.payguard.model.LedgerAccount;
+import com.payguard.repository.LedgerAccountRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+public class DataInitializer implements CommandLineRunner {
+
+    private final LedgerAccountRepository accountRepository;
+
+    public DataInitializer(LedgerAccountRepository accountRepository) {
+        this.accountRepository = accountRepository;
+    }
+
+    @Override
+    public void run(String... args) {
+        createAccountIfNotExists("CUSTOMER_RECEIVABLE", "Customer Receivables (Gateway/Cards)", AccountType.ASSET, "USD");
+        createAccountIfNotExists("MERCHANT_REVENUE", "Merchant Sales Revenue", AccountType.REVENUE, "USD");
+        createAccountIfNotExists("STRIPE_FEES", "Payment Processing Fees", AccountType.EXPENSE, "USD");
+        createAccountIfNotExists("REFUND_PAYABLE", "Customer Refunds Payable", AccountType.LIABILITY, "USD");
+    }
+
+    private void createAccountIfNotExists(String accountNumber, String name, AccountType type, String currency) {
+        if (accountRepository.findByAccountNumber(accountNumber).isEmpty()) {
+            accountRepository.save(new LedgerAccount(accountNumber, name, type, currency));
+        }
+    }
+}
