@@ -1,4 +1,4 @@
-# PayGuard AI — Distributed Idempotent Payment & Financial Ledger Engine
+# PayGuard AI - Distributed Idempotent Payment & Financial Ledger Engine
 # PayGuard  Distributed Idempotent Payment & Financial Ledger Engine
 
 An enterprise-grade payment and financial settlement microservice built with **Java 21**, **Spring Boot 3.4**, **Stripe Java SDK**, and **PostgreSQL**. Engineered to eliminate duplicate payment processing across distributed networks, verify asynchronous payment webhooks, and maintain an immutable, mathematically balanced double-entry accounting ledger.
